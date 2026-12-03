@@ -179,9 +179,33 @@ $bp-small: 40em;
 
 /* ---------- Contact ---------- */
 .vcard {
-  list-style: none;
-  padding: 0;
   font-style: normal;
+  margin-bottom: 1rem;
+}
+
+.contact-info h2 { font-size: 1.25rem; }
+
+.topic {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+
+  h3 { color: var(--link); font-size: 1.125rem; }
+  p { color: var(--text-muted); }
+
+  &:hover, &:focus-visible {
+    color: inherit;
+    border-color: var(--brand-border);
+    border-top-color: var(--brand-hover);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic { transition: none; }
+  .topic:hover, .topic:focus-visible { transform: none; }
 }
 
 /* ---------- Blog ---------- */
