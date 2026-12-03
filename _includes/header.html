@@ -1,5 +1,6 @@
 {%- assign url = page.url -%}
-<nav class="topbar" aria-label="Main">
+{%- if url == "/" or url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
+<nav class="topbar{% if is_home %} topbar-home{% endif %}" aria-label="Main">
   <div class="topbar-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="28" height="28">
@@ -17,7 +18,7 @@
   </div>
 </nav>
 
-{% if url == "/" or url == "/index.html" %}
+{% if is_home %}
 <header class="hero">
   <div class="container hero-inner">
     <div class="hero-logo"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="KangarooBox logo" width="125" height="125"></div>
