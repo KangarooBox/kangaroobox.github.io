@@ -1,28 +1,24 @@
 ---
 layout: default
 ---
-<div class="row">
-  <div class="large-12 columns">
-    <div class="post">
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+      {%- if page.author %} • {{ page.author }}{% endif %}
+      {%- if page.meta %} • {{ page.meta }}{% endif %}
+    </p>
+  </header>
 
-      <header class="post-header">
-        <h1 class="post-title">{{ page.title }}</h1>
-        <p class="post-meta">{{ page.date | date: "%b %-d, %Y" }}{% if page.author %} • {{ page.author }}{% endif %}{% if page.meta %} • {{ page.meta }}{% endif %}</p>
-      </header>
-
-      <article class="post-content">
-        {{ content }}
-      </article>
-
-      <article class="post-comments">
-        {% include comments.html %}
-      </article>
-
-      <section>
-        <tags class="right">
-          Tags: {{ page.tags | array_to_sentence_string }}
-        </tags>
-      </section>
-    </div>
+  <div class="post-content">
+    {{ content }}
   </div>
-</div>
+
+  {% if page.tags.size > 0 %}
+  <footer class="post-tags">
+    Tags:
+    {% for tag in page.tags %}<a href="{{ '/tag/' | append: tag | append: '/' | relative_url }}">{{ tag }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+  </footer>
+  {% endif %}
+</article>

@@ -1,18 +1,34 @@
 # Site settings
 title: KangarooBox
-email: webmaster@kangaroobox.com
-description: We make IT simple!
-baseurl: "" # the subpath of your site, e.g. /blog/
-url: "http://kangaroobox.com" # the base hostname & protocol for your site
-twitter_username: kangaroobox
-github_username:  kangaroobox
-pagination: 5
+tagline: We make IT simple!
+email: information@kangaroobox.com
+description: >-
+  KangarooBox provides hands-on IT services for small businesses: firewalls,
+  network hardware, printers, mobile device management, and phone systems.
+baseurl: ""
+url: "https://kangaroobox.com"
+lang: en_US
+twitter:
+  username: kangaroobox
+github_username: kangaroobox
+logo: /assets/images/logo.png
 permalink: /:year/:month/:day/:title.html
 
 # Build settings
 markdown: kramdown
+sass:
+  style: compressed
 
-# Customization
 plugins:
-  - jekyll-gist
+  - jekyll-feed
+  - jekyll-redirect-from
+  - jekyll-seo-tag
   - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .tool-versions
+  - .ruby-version

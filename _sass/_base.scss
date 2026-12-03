@@ -1,21 +1,59 @@
-header { margin-top: 15px; }
-
-.post pre {
-  margin: 10px;
-  font-family: Consolas, "Liberation Mono", Courier, monospace;
-  font-weight: normal;
-  color: #333333;
-  background-color: #f8f8f8;
-  border-width: 1px;
-  border-style: solid;
-  border-color: #dfdfdf;
-  padding: 0.125rem 0.3125rem 0.0625rem;
+:root {
+  --brand: rgb(0, 126, 41);
+  --brand-hover: rgb(0, 146, 41);
+  --brand-tint: #e9f5ec;
+  --brand-border: #b5dcc0;
+  --text: #222;
+  --text-muted: #6f6f6f;
+  --bg: #fdfdfd;
+  --panel-bg: #f2f2f2;
+  --panel-border: #d8d8d8;
+  --link: #00702a;
+  --radius: 6px;
+  --max-width: 62.5rem;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-nav: "Play", sans-serif;
+  --font-slogan: "Gentium Book Plus", Georgia, serif;
+  --font-mono: Consolas, "Liberation Mono", Menlo, Courier, monospace;
 }
 
-.post pre code {
-  border-color: #f8f8f8;
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.posts .date {
-  text-align: right;
+img, svg, video { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 1.5rem 0 0.75rem; font-weight: 500; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--brand-hover); }
+
+code, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+pre {
+  background: #f8f8f8;
+  border: 1px solid #dfdfdf;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
 }
+
+table { border-collapse: collapse; margin-bottom: 1rem; }
+th, td { border: 1px solid var(--panel-border); padding: 0.4rem 0.6rem; }
+
+.subheader { color: var(--text-muted); font-weight: 400; }

@@ -1,13 +1,10 @@
-<footer>
-  <div class="row">&nbsp;</div>
-  <div class="row">
-    <div class="medium-6 medium-6 push-4 columns">
-       <p class="copyright">© 2005‐2023 KangarooBox LLC. All rights reserved.</p>
-    </div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="copyright">© 2005–{{ site.time | date: '%Y' }} KangarooBox LLC. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="{{ '/posts/' | relative_url }}">Blog</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+    </ul>
   </div>
 </footer>
-<script src="//ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-<script src="/js/foundation.min.js"></script>
-<script>
-  $(document).foundation();
-</script>

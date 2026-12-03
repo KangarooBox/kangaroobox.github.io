@@ -1,62 +1,23 @@
-<nav class="tab-bar show-for-small">
-  <div class="left-small">
-    <a role="button" aria-expanded="true" aria-controls="idOfLeftMenu" class="left-off-canvas-toggle menu-icon" ><span></span></a>
-  </div>
-  <section class="middle tab-bar-section">
-    <h1 class="title">KangarooBox</h1>
-  </section>
-</nav>
-
-
-<nav class="top-bar hide-for-small" data-topbar="">
-  <ul class="title-area">
-    <li class="name">
-      <h1><a href="/">KangarooBox</a></h1>
-    </li>
-  </ul>
-  <section class="top-bar-section">
-    <ul class="right">
-      <li class="divider"></li>
-      <li><a href="/software">Software</a></li>
-      <li class="divider"></li>
-      <li><a href="/services">Services</a></li>
-      <li class="divider"></li>
-      <li><a href="/partners">Partners</a></li>
-      <li class="divider"></li>
-      <li><a href="/posts">Blog</a></li>
-      <li class="divider"></li>
-      <li><a href="/about">About</a></li>
-      <li class="divider"></li>
-      <li><a href="/contact">Contact</a></li>
+<nav class="topbar" aria-label="Main">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">KangarooBox</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
+    <ul class="nav-links">
+      <li><a href="{{ '/services/' | relative_url }}">Services</a></li>
+      <li><a href="{{ '/partners/' | relative_url }}">Partners</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
     </ul>
-  </section>
+  </div>
 </nav>
 
-
-<header>
-  <div class="row show-for-small">
-    <div class="panel small-12 columns">
-      <div class="row">
-        <div class="small-12 columns">
-          <h2 id="slogan">We make <em>IT</em> simple!</h2>
-        </div>
-      </div>
-      <div class="row">
-        <div class="small-12 columns">
-        <h5 class="subheader">At KangarooBox we strive to make our solutions easy to buy, install, and use.</h5>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="row hide-for-small">
-    <div class="panel small-12 columns">
-      <div class="large-2 columns">
-        <img src="/assets/images/logo.png" />
-      </div>
-      <div class="large-10 columns ">
-        <h1 id="slogan">We make <em>IT</em> simple!</h1>
-        <h5 class="subheader">At KangarooBox we strive to make our solutions easy to buy, install, and use.</h5>
-      </div>
+<header class="container">
+  <div class="hero panel">
+    <img class="hero-logo" src="{{ '/assets/images/logo.png' | relative_url }}" alt="KangarooBox logo" width="125" height="125">
+    <div>
+      <p id="slogan">We make <em>IT</em> simple!</p>
+      <p class="subheader">Firewalls, networks, printers, mobile devices, and phones, set up right and kept running.</p>
     </div>
   </div>
 </header>
