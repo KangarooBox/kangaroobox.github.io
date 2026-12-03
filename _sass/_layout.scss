@@ -223,7 +223,7 @@ $pattern: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1
     linear-gradient(135deg, var(--brand) 0%, #005a1e 100%);
   background-size: 120px 120px, auto;
   color: #fff;
-  padding: calc(#{$bar-h} + 0.25rem) 0 1rem;
+  padding: 0.625rem 0 1rem;
   margin-bottom: 1.5rem;
 
 }
