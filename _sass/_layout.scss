@@ -1,5 +1,3 @@
-@use "sass:math";
-
 $gutter: 1rem;
 $bp-small: 40em;
 
@@ -271,27 +269,67 @@ $bp-small: 40em;
 
 /* ---------- Footer ---------- */
 .site-footer {
-  border-top: 1px solid #e8e8e8;
-  margin-top: 2rem;
-  padding: math.div($gutter * 3, 2) 0;
-  color: var(--text-muted);
-  font-size: 0.875rem;
+  margin-top: 3rem;
+  background: #1f2a22;
+  color: #c9d3cc;
+  font-size: 0.9375rem;
+  border-top: 4px solid var(--brand);
+
+  a { color: #e6efe8; text-decoration: none; }
+  a:hover, a:focus-visible { color: #fff; text-decoration: underline; }
 }
 
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  padding-top: 2.5rem;
+  padding-bottom: 2rem;
+
+  @media (max-width: 60em) { grid-template-columns: 1fr 1fr; }
+  @media (max-width: $bp-small) { grid-template-columns: 1fr; }
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 1.25rem;
+
+  img { background: #fff; border-radius: var(--radius); padding: 2px; }
+  &:hover, &:focus-visible { text-decoration: none; }
+}
+
+.footer-slogan {
+  font-family: var(--font-slogan);
+  font-size: 1.375rem;
+  color: #fff;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.footer-col {
+  h2 {
+    font-family: var(--font-nav);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8fd19e;
+    margin: 0 0 0.75rem;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  font-size: 0.8125rem;
+  color: #93a198;
+
   p { margin: 0; }
-}
-
-.footer-links {
-  list-style: none;
-  display: flex;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
 }
 
 /* Fix GISTs */

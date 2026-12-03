@@ -59,3 +59,7 @@ th, td { border: 1px solid var(--panel-border); padding: 0.4rem 0.6rem; }
 .subheader { color: var(--text-muted); font-weight: 400; }
 
 .lead { font-size: 1.125rem; }
+
+/* Keep the footer at the bottom on short pages */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }

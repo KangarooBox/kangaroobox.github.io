@@ -1,10 +1,48 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p class="copyright">© 2005–{{ site.time | date: '%Y' }} KangarooBox LLC. All rights reserved.</p>
-    <ul class="footer-links">
-      <li><a href="{{ '/posts/' | relative_url }}">Blog</a></li>
-      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
-      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
-    </ul>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="48" height="48">
+        <span>KangarooBox</span>
+      </a>
+      <p class="footer-slogan">We make <em>IT</em> simple!</p>
+      <p>Hands-on IT for small businesses in Louisville, KY.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        <li><a href="{{ '/services/#firewalls' | relative_url }}">Firewalls &amp; Security</a></li>
+        <li><a href="{{ '/services/#networking' | relative_url }}">Network Hardware</a></li>
+        <li><a href="{{ '/services/#printers' | relative_url }}">Printers &amp; Copiers</a></li>
+        <li><a href="{{ '/services/#mdm' | relative_url }}">Mobile Device Management</a></li>
+        <li><a href="{{ '/services/#phones' | relative_url }}">Phone Systems</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        <li><a href="{{ '/partners/' | relative_url }}">Partners</a></li>
+        <li><a href="{{ '/posts/' | relative_url }}">Blog</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href="mailto:information@KangarooBox.com">information@KangarooBox.com</a></li>
+        <li><a href="mailto:sales@KangarooBox.com">sales@KangarooBox.com</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}">Contact page →</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2005–{{ site.time | date: '%Y' }} KangarooBox LLC. All rights reserved.</p>
+    </div>
   </div>
 </footer>
