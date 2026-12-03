@@ -50,9 +50,11 @@
       <a class="banner-logo" href="{{ '/' | relative_url }}" aria-label="KangarooBox home">
         <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="56" height="56">
       </a>
-      {% if layout.banner %}<p class="page-banner-title">{{ banner }}</p>{% else %}<h1 class="page-banner-title">{{ banner }}</h1>{% endif %}
+      <div>
+        {% if layout.banner %}<p class="page-banner-title">{{ banner }}</p>{% else %}<h1 class="page-banner-title">{{ banner }}</h1>{% endif %}
+        <p class="page-banner-slogan">We make <em>IT</em> simple!</p>
+      </div>
     </div>
-    <p class="page-banner-slogan">We make <em>IT</em> simple!</p>
   </div>
 </header>
 {% endif %}
