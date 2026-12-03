@@ -176,11 +176,6 @@ $bp-small: 40em;
 }
 
 /* ---------- Contact ---------- */
-.vcard {
-  font-style: normal;
-  margin-bottom: 1rem;
-}
-
 .contact-info h2 { font-size: 1.25rem; }
 
 .topic {
@@ -328,6 +323,7 @@ $bp-small: 40em;
   padding: 1rem 0;
   font-size: 0.8125rem;
   color: #93a198;
+  text-align: center;
 
   p { margin: 0; }
 }
