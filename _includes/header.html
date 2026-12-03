@@ -1,6 +1,6 @@
 {%- assign url = page.url -%}
 {%- if url == "/" or url == "/index.html" -%}{%- assign is_home = true -%}{%- endif -%}
-<nav class="topbar{% if is_home %} topbar-home{% endif %}" aria-label="Main">
+<nav class="topbar topbar-overlay{% if is_home %} topbar-home{% endif %}" aria-label="Main">
   <div class="topbar-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
       <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="28" height="28">
@@ -46,7 +46,12 @@
 {%- assign banner = layout.banner | default: page.title -%}
 <header class="page-banner">
   <div class="container">
-    {% if layout.banner %}<p class="page-banner-title">{{ banner }}</p>{% else %}<h1 class="page-banner-title">{{ banner }}</h1>{% endif %}
+    <div class="page-banner-heading">
+      <a class="banner-logo" href="{{ '/' | relative_url }}" aria-label="KangarooBox home">
+        <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="56" height="56">
+      </a>
+      {% if layout.banner %}<p class="page-banner-title">{{ banner }}</p>{% else %}<h1 class="page-banner-title">{{ banner }}</h1>{% endif %}
+    </div>
     <p class="page-banner-slogan">We make <em>IT</em> simple!</p>
   </div>
 </header>

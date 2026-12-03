@@ -109,8 +109,10 @@ $bp-small: 40em;
   .nav-toggle:focus-visible + .nav-toggle-label { outline: 2px solid #fff; }
 }
 
-/* ---------- Home page: top bar floats over the hero ---------- */
-.topbar-home {
+/* ---------- Top bar floats over the hero / page banner ---------- */
+$bar-h: 2.8125rem;
+
+.topbar-overlay {
   position: absolute;
   left: 0;
   right: 0;
@@ -120,9 +122,7 @@ $bp-small: 40em;
 
   .nav-links a { border-left-color: transparent; }
 
-  @media (min-width: 40.0625em) {
-    .brand { opacity: 0; pointer-events: none; }
-  }
+  .brand { opacity: 0; pointer-events: none; }
 
   @media (max-width: $bp-small) {
     .nav-links { background: var(--brand); border-radius: 0 0 var(--radius) var(--radius); }
@@ -131,28 +131,34 @@ $bp-small: 40em;
 
 /* Where supported, pin it and fade in the solid bar and logo as the page scrolls */
 @supports (animation-timeline: scroll()) {
-  @keyframes topbar-home-fill {
+  @keyframes topbar-fill {
     from { background-color: transparent; box-shadow: none; }
     to { background-color: var(--brand); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
   }
-  @keyframes topbar-home-brand {
+  @keyframes topbar-brand {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  .topbar-home {
+  .topbar-overlay {
     position: fixed;
-    animation: topbar-home-fill linear both;
+    animation: topbar-fill linear both;
     animation-timeline: scroll();
-    animation-range: 120px 260px;
+    animation-range: 30px 110px;
   }
-  @media (min-width: 40.0625em) {
-    .topbar-home .brand {
-      pointer-events: auto;
-      animation: topbar-home-brand linear both;
-      animation-timeline: scroll();
-      animation-range: 200px 300px;
-    }
+  .topbar-home { animation-range: 120px 260px; }
+
+  .topbar-overlay .brand {
+    pointer-events: auto;
+    animation: topbar-brand linear both;
+    animation-timeline: scroll();
+    animation-range: 70px 140px;
   }
+  .topbar-home .brand { animation-range: 200px 300px; }
+}
+
+/* The home hero hides its logo on phones, so keep the bar's logo there */
+@media (max-width: $bp-small) {
+  .topbar-home .brand { opacity: 1; pointer-events: auto; animation: none; }
 }
 
 /* ---------- Hero (home page) ---------- */
@@ -164,7 +170,7 @@ $pattern: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1
     url($pattern) repeat,
     radial-gradient(ellipse at 85% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
     linear-gradient(135deg, #008a2e 0%, var(--brand) 45%, #005a1e 100%);
-  padding: calc(2.8125rem + 2.5rem) 0 2rem;
+  padding: calc(#{$bar-h} + 2.5rem) 0 2rem;
   margin-bottom: 2rem;
 
   p { margin: 0; }
@@ -250,7 +256,7 @@ $pattern: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1
 }
 
 @media (max-width: $bp-small) {
-  .hero { padding: calc(2.8125rem + 1.5rem) 0 1.5rem; }
+  .hero { padding: calc(#{$bar-h} + 1.5rem) 0 1.5rem; }
   .hero-logo { display: none; }
 }
 
@@ -266,16 +272,38 @@ $pattern: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1
     linear-gradient(135deg, var(--brand) 0%, #005a1e 100%);
   background-size: 120px 120px, auto;
   color: #fff;
-  padding: 1.75rem 0;
+  padding: calc(#{$bar-h} + 1.25rem) 0 1.75rem;
   margin-bottom: 2rem;
 
   .container {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.25rem 1.5rem;
   }
+}
+
+.page-banner-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.banner-logo {
+  flex-shrink: 0;
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+
+  img { display: block; width: 56px; height: 56px; }
+  &:hover, &:focus-visible { transform: scale(1.05); }
+
+  @media (max-width: $bp-small) { img { width: 44px; height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover, &:focus-visible { transform: none; } }
 }
 
 .page-banner-title {
