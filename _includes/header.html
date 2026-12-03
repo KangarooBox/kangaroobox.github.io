@@ -1,23 +1,52 @@
+{%- assign url = page.url -%}
 <nav class="topbar" aria-label="Main">
   <div class="topbar-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">KangarooBox</a>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="" width="28" height="28">
+      <span>KangarooBox</span>
+    </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
     <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
     <ul class="nav-links">
-      <li><a href="{{ '/services/' | relative_url }}">Services</a></li>
-      <li><a href="{{ '/partners/' | relative_url }}">Partners</a></li>
-      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+      {%- assign nav = "Services:/services/,Partners:/partners/,About:/about/,Contact:/contact/" | split: "," -%}
+      {%- for item in nav -%}
+        {%- assign parts = item | split: ":" -%}
+        <li><a href="{{ parts[1] | relative_url }}"{% if url contains parts[1] %} class="active" aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+      {%- endfor -%}
     </ul>
   </div>
 </nav>
 
-<header class="container">
-  <div class="hero panel">
-    <img class="hero-logo" src="{{ '/assets/images/logo.png' | relative_url }}" alt="KangarooBox logo" width="125" height="125">
-    <div>
+{% if url == "/" or url == "/index.html" %}
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-logo"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="KangarooBox logo" width="125" height="125"></div>
+    <div class="hero-text">
       <p id="slogan">We make <em>IT</em> simple!</p>
-      <p class="subheader">Firewalls, networks, printers, mobile devices, and phones, set up right and kept running.</p>
+      <p class="hero-sub">Firewalls, networks, printers, mobile devices, phones, and the cloud, set up right and kept running.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="{{ '/services/' | relative_url }}">See our services</a>
+        <a class="button button-outline" href="{{ '/contact/' | relative_url }}">Contact us</a>
+      </div>
     </div>
   </div>
+  <div class="container">
+    <ul class="hero-icons">
+      <li><a href="{{ '/services/#firewalls' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Firewalls</a></li>
+      <li><a href="{{ '/services/#networking' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>Networks</a></li>
+      <li><a href="{{ '/services/#printers' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7"/></svg>Printers</a></li>
+      <li><a href="{{ '/services/#mdm' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile devices</a></li>
+      <li><a href="{{ '/services/#phones' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Phones</a></li>
+      <li><a href="{{ '/services/#aws' | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/></svg>AWS cloud</a></li>
+    </ul>
+  </div>
 </header>
+{% else %}
+{%- assign banner = layout.banner | default: page.title -%}
+<header class="page-banner">
+  <div class="container">
+    {% if layout.banner %}<p class="page-banner-title">{{ banner }}</p>{% else %}<h1 class="page-banner-title">{{ banner }}</h1>{% endif %}
+    <p class="page-banner-slogan">We make <em>IT</em> simple!</p>
+  </div>
+</header>
+{% endif %}
